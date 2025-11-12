@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valora.ai - Restaurante</title>
+    <link rel="stylesheet" href="style.css" /> 
+    <link rel="icon" href="LogoValora.jpeg" type="image/jpeg">
+</head>
+    <body>
+        <div class="site-wrap">
+            <nav class="site-nav">
+                <div class="name">Valora<span>.ai</span></div>
+                <ul>
+                    <li class="active"><a href="#">Menu</a></li>
+                    <li><a href="#0">Relatórios</a></li>
+                </ul>
+                <div class="note">
+                    <h3>Gestão de custos</h3>
+                    <p>Controle seus pratos e ingredientes facilmente.</p>
+                </div>
+            </nav>
+
+            <main>
+                <header>
+                    <h1 class="title">Valora<span>.ai</span></h1>
+                    <nav class="nav-tabs" id="nav-tabs">
+                        <a href="#0" class="active">Dashboard</a>
+                        <a href="#0">Pratos</a>
+                        <a href="#0">Ingredientes</a>
+                    </nav>
+                </header>
+
+                <div class="content-columns">
+                    <section id="tab-dashboard" class="tab-content active-tab">
+                        <div class="col full-col">
+                            <h2>Resumo Geral</h2>
+                            <div class="dashboard-grid">
+                                <div class="dashboard-card">
+                                    <h3>Total de Ingredientes</h3>
+                                    <p id="dashboard-total-ingredientes">0</p>
+                                </div>
+                                <div class="dashboard-card">
+                                    <h3>Total de Pratos</h3>
+                                    <p id="dashboard-total-pratos">0</p>
+                                </div>
+                                <div class="dashboard-card card-boa">
+                                    <h3>Pratos com Margem Adequada</h3>
+                                    <p id="dashboard-pratos-margem-boa">0</p>
+                                </div>
+                                <div class="dashboard-card card-baixa">
+                                    <h3>Pratos com Margem Baixa</h3>
+                                    <p id="dashboard-pratos-margem-baixa">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="tab-pratos" class="tab-content">
+                        <div class="actions-header">
+                            <input type="search" id="searchPratos" placeholder="Buscar prato..." />
+                            <button class="add-item-btn">+ Novo prato</button>
+                        </div>
+                        <div class="modal" id="modal-pratos">
+                            <div class="modal-content">
+                                <span class="close">&times;</span>
+                                <h3 class="modal-title">Novo prato</h3>
+                                
+                                <div class="modal-grid-layout">
+                                    <div class="modal-col">
+                                        <label>Nome do prato:</label>
+                                        <input type="text" id="pratoName" placeholder="Ex: Lasanha Bolonhesa" />
+                                        
+                                        <label>Margem de lucro desejada (%):</label>
+                                        <input type="number" id="pratoMargem" placeholder="Ex: 60" />
+                                        
+                                        <label>Preço de venda (R$):</label>
+                                        <input type="number" id="pratoPreco" placeholder="Calculado automaticamente" />
+                                        
+                                        <div class="custo-display" id="custo-prato-modal">Custo do prato: R$ 0.00</div>
+                                    </div>
+                                    
+                                    <div class="modal-col">
+                                        <label>Ingredientes:</label>
+                                        <input type="search" id="searchIngredientesModal" placeholder="Buscar ingrediente..." class="input-search-modal"/>
+                                        
+                                        <div class="listaIngredientes"></div>
+                                    </div>
+                                </div>
+                                
+                                <input type="hidden" id="pratoId" />
+                                <button class="confirmAdd">Salvar Prato</button>
+                            </div>
+                        </div>
+                        <div class="col full-col" id="pratos-list-container"></div>
+                    </section>
+
+                    <section id="tab-ingredientes" class="tab-content">
+                        <div class="actions-header">
+                            <input type="search" id="searchIngredientes" placeholder="Buscar ingrediente..." />
+                            <button class="add-item-btn">+ Novo ingrediente</button>
+                        </div>
+                        <div class="modal" id="modal-ingredientes">
+                            <div class="modal-content">
+                                <span class="close">&times;</span>
+                                <h3 class="modal-title">Novo ingrediente</h3>
+                                <input type="hidden" id="ingId" />
+                                <label>Nome:</label>
+                                <input type="text" id="ingName" placeholder="Ex: Farinha de Trigo" />
+                                <label>Preço de Compra (R$):</label>
+                                <input type="number" id="ingPrecoCompra" placeholder="Ex: 20.00 (preço do pacote/saco)" />
+                                <label>Quantidade Comprada:</label>
+                                <input type="number" id="ingQtdCompra" placeholder="Ex: 5 (para 5kg ou 5L)" />
+                                <label>Unidade de Compra:</label>
+                                <select id="ingUnidadeCompra">
+                                    <option value="kg">Quilograma (kg)</option>
+                                    <option value="L">Litro (L)</option>
+                                    <option value="un">Unidade (un)</option>
+                                </select>
+                                <button class="confirmAdd">Salvar Ingrediente</button>
+                            </div>
+                        </div>
+                        <div class="col full-col"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <div id="toast-container"></div>
+        
+        <template id="template-ingrediente-item">
+            <div class="item">
+                <span><strong></strong> — R$ <span class="custo-base"></span> (por <span class="unidade-base"></span>)</span>
+                <div class="item-actions">
+                    <button class="edit-btn">✏️</button>
+                    <button class="remove-btn">✕</button>
+                </div>
+            </div>
+        </template>
+        
+        <template id="template-prato-item">
+            <div class="item-ficha">
+                <div class="ficha-header">
+                    <strong class="ficha-nome"></strong>
+                    <div class="item-actions">
+                        <button class="edit-btn">✏️</button>
+                        <button class="remove-btn">✕</button>
+                    </div>
+                </div>
+                <div class="ficha-summary">
+                    <span>Custo: R$ <span class="custo">0.00</span></span>
+                    <span>Venda: R$ <span class="venda">0.00</span></span>
+                    <span>Lucro: <span class="margem">0.0</span>%</span>
+                </div>
+                <div class="ficha-ingredientes">
+                    <h4>Ficha Técnica (Ingredientes)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qtde.</th>
+                                <th>Un.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+        
+        <script src="script.js"></script> </body>
+</html>

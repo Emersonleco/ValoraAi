@@ -1,0 +1,586 @@
+/* ===== ESTILO BASE ===== */
+body {
+  background: #89909f;
+  padding: 3rem 0 0 3rem;
+  font-size: 12px;
+  height: 100vh;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+h1.title span {
+  color: #457ace;
+}
+
+.name span {
+  color: #457ace;
+}
+
+/* ===== ESTRUTURA PRINCIPAL ===== */
+.site-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  /* CORREÇÃO: Fazer o grid preencher o body */
+  height: 100%;
+}
+
+/* ===== MENU LATERAL ===== */
+.site-nav {
+  background: #0b121b;
+  color: white;
+  border-top-left-radius: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  margin-bottom: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav ul li a {
+  display: block;
+  padding: 0.75rem 0.5rem 0.75rem 2rem;
+  position: relative;
+}
+
+.site-nav ul li a:hover,
+.site-nav ul li a:focus {
+  color: #4371c5;
+}
+
+.site-nav ul li.active > a {
+  background: linear-gradient(to right, #101b2d, transparent);
+}
+
+.site-nav ul li.active > a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #4676cd;
+  width: 5px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.note {
+  width: calc(100% - 6rem);
+  margin: 2rem;
+  background: #171c26;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.note h3 {
+  font-size: 0.9rem;
+  margin: 0 0 0.4rem 0;
+}
+
+.note p {
+  color: #717783;
+}
+
+.name {
+  font-size: 1.3rem;
+  position: relative;
+  margin: 2rem 0;
+  padding: 0 2.5rem 0.5rem 2rem;
+  width: calc(100% - 3rem);
+}
+
+.name::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #4777ce;
+  border-radius: 20px;
+  position: absolute;
+  top: 6px;
+  right: -2px;
+}
+
+/* ===== ÁREA PRINCIPAL ===== */
+main {
+  border-top-left-radius: 2rem;
+  background: #ebecee;
+  margin-left: -2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+main > header {
+  padding: 3rem 3rem 0 3rem;
+  flex-shrink: 0;
+}
+
+/* ===== ABAS (NAV-TABS) ===== */
+.nav-tabs a {
+  margin-right: 2rem;
+  display: inline-block;
+  padding: 1rem 0;
+  font-size: 1.15rem;
+  color: #8c939e;
+  position: relative;
+  text-decoration: none;
+}
+
+.nav-tabs a.active {
+  color: #101620;
+  font-weight: 600;
+}
+
+.nav-tabs a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #457ace;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+}
+
+/* ===== CABEÇALHO DAS ABAS ===== */
+.actions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 3rem;
+    flex-shrink: 0;
+}
+
+.actions-header input[type="search"] {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    width: 250px;
+}
+
+/* ===== BOTÃO PRINCIPAL ===== */
+.add-item-btn {
+  padding: 0.7rem 1.2rem;
+  background: #457ace;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-item-btn:hover {
+  background: #365ea3;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 4rem auto; 
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 0.8rem;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+.modal-content input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.modal-content button {
+  background: #457ace;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.modal-content button:hover {
+  background: #365ea3;
+}
+
+.close {
+  color: #999;
+  float: right;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 1rem 0;
+}
+
+.input-search-modal {
+    margin-top: 0.5rem !important;
+}
+
+.custo-display {
+    background-color: #f0f4f8;
+    border-radius: 6px;
+    padding: 0.6rem;
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #d1d9e0;
+}
+
+/* ===== CONTEÚDO E SCROLL ===== */
+.content-columns {
+  display: flex;
+  flex-direction: column;
+  background: #e5e5e9;
+  padding: 1rem 3rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.content-columns .col {
+  border-top: 4px solid #50aaee;
+}
+
+.full-col {
+  width: 100%;
+  flex: 1;
+  min-height: 0; 
+  background: #ebecee;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #999 #ebecee;
+}
+
+/* LAYOUT DE GRID PARA A LISTA DE PRATOS */
+#pratos-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    align-content: flex-start;
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* Scrollbar customizada */
+.full-col::-webkit-scrollbar {
+  width: 8px;
+}
+.full-col::-webkit-scrollbar-track {
+  background: #ebecee;
+}
+.full-col::-webkit-scrollbar-thumb {
+  background-color: #bbb;
+  border-radius: 4px;
+}
+.full-col::-webkit-scrollbar-thumb:hover {
+  background-color: #999;
+}
+
+/* ===== ITENS (PARA INGREDIENTES) ===== */
+.item {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+  min-height: 50px;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.item .edit-btn,
+.item .remove-btn {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.2rem;
+}
+.item .edit-btn:hover {
+    color: #457ace;
+}
+.item .remove-btn:hover {
+  color: #e74c3c;
+}
+
+/* ===== NOVOS ESTILOS DA FICHA TÉCNICA (PRATOS) ===== */
+.item-ficha {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+    padding: 1rem 1.5rem;
+}
+
+.ficha-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.ficha-header .ficha-nome {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #101620;
+}
+
+.ficha-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.ficha-summary span {
+    font-weight: 500;
+    color: #333;
+}
+
+.ficha-ingredientes h4 {
+    margin: 1rem 0 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.ficha-ingredientes table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.ficha-ingredientes th,
+.ficha-ingredientes td {
+    padding: 0.4rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.ficha-ingredientes th {
+    background: #f9f9f9;
+}
+
+.ficha-ingredientes td:nth-child(2),
+.ficha-ingredientes th:nth-child(2) {
+    text-align: right;
+    width: 60px;
+}
+.ficha-ingredientes td:nth-child(3),
+.ficha-ingredientes th:nth-child(3) {
+    text-align: center;
+    width: 50px;
+}
+
+.tab-content {
+  display: none; 
+}
+
+.tab-content.active-tab {
+  display: flex; /* mostra apenas a aba ativa */
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ===== LISTA DE INGREDIENTES NO MODAL DE PRATOS ===== */
+.listaIngredientes {
+  background: #f6f6f8;
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin: 1rem 0 0 0;
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+}
+.listaIngredientes label {
+  display: block;
+  margin: 0.3rem 0 0.2rem 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.listaIngredientes input {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* ===== ESTILOS DO NOVO DASHBOARD ===== */
+#tab-dashboard h2 {
+  margin-bottom: 0.8rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.dashboard-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.dashboard-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.dashboard-card p {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #101620;
+}
+
+.dashboard-card.card-boa p {
+    color: #27ae60;
+}
+
+.dashboard-card.card-baixa p {
+    color: #e74c3c;
+}
+
+
+/* ===== SISTEMA DE NOTIFICAÇÃO (TOAST) ===== */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateX(100%);
+    animation: slideIn 0.5s forwards;
+}
+
+/* ===== LAYOUT DO MODAL DE PRATOS (DUAS COLUNAS) ===== */
+
+#modal-pratos .modal-content {
+    max-width: 800px;
+}
+
+
+.modal-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; 
+    margin: 1rem 0;
+}
+
+.modal-grid-layout .listaIngredientes {
+    max-height: 250px;
+    margin-top: 0.5rem; 
+}
+
+.modal-grid-layout .input-search-modal {
+    margin-top: 0 !important;
+}
+
+
+.modal-col {
+    display: flex;
+    flex-direction: column;
+}
+.modal-col .listaIngredientes {
+    flex: 1;
+}
+
+
+.toast.success { background-color: #27ae60; }
+.toast.error { background-color: #e74c3c; }
+.toast.info { background-color: #2980b9; }
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
