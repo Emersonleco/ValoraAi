@@ -36,12 +36,15 @@ Este projeto foi feito 100% no front-end, sem frameworks:
 
 ## 💻 Como Executar
 
-A forma mais fácil de rodar este projeto é usando o **Live Server** no VS Code.
+* **A forma mais fácil de rodar este projeto é acessando o link: https://emersonleco.github.io/ValoraAi/
+
+* **Usando o **Live Server** no VS Code.
 
 1.  Baixe ou clone este repositório.
 2.  Abra a pasta do projeto no **VS Code**.
 3.  Se você não tiver a extensão "Live Server", instale-a (ela é gratuita).
 4.  Clique com o botão direito no arquivo `index.html`.
 5.  Selecione **"Open with Live Server"**.
+
 
 Pronto! O projeto abrirá no seu navegador.
